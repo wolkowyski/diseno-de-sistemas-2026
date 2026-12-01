@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Feeds: Factory Method" id="R5YCj-8sj-wKN-bI-h5k">
+    <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-7" parent="1" style="html=1;whiteSpace=wrap;" value="Feed" vertex="1">
+          <mxGeometry height="50" width="110" x="180" y="361" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-8" parent="1" style="html=1;whiteSpace=wrap;" value="FeedXML" vertex="1">
+          <mxGeometry height="50" width="110" x="51" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-9" parent="1" style="html=1;whiteSpace=wrap;" value="FeedJSON" vertex="1">
+          <mxGeometry height="50" width="110" x="304" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-14" edge="1" parent="1" source="z_vnV1tRtqk6tc5xDKYc-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=0;" target="z_vnV1tRtqk6tc5xDKYc-7">
+          <mxGeometry relative="1" x="-0.0816" as="geometry">
+            <Array as="points">
+              <mxPoint x="106" y="455.7" />
+              <mxPoint x="235" y="455.7" />
+              <mxPoint x="235" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-16" edge="1" parent="1" source="z_vnV1tRtqk6tc5xDKYc-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="z_vnV1tRtqk6tc5xDKYc-7">
+          <mxGeometry relative="1" x="-0.0875" as="geometry">
+            <Array as="points">
+              <mxPoint x="359" y="455.7" />
+              <mxPoint x="235" y="455.7" />
+            </Array>
+            <mxPoint x="206" y="532" as="sourcePoint" />
+            <mxPoint x="335" y="448" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-18" parent="1" style="html=1;whiteSpace=wrap;" value="Feed" vertex="1">
+          <mxGeometry height="50" width="110" x="193" y="649" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-19" parent="1" style="html=1;whiteSpace=wrap;" value="FeedXML" vertex="1">
+          <mxGeometry height="50" width="110" x="147" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-20" parent="1" style="html=1;whiteSpace=wrap;" value="FeedJSON" vertex="1">
+          <mxGeometry height="50" width="110" x="277" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-22" edge="1" parent="1" source="z_vnV1tRtqk6tc5xDKYc-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="z_vnV1tRtqk6tc5xDKYc-18">
+          <mxGeometry relative="1" x="0.6993" as="geometry">
+            <Array as="points">
+              <mxPoint x="758" y="743.7" />
+              <mxPoint x="248" y="743.7" />
+            </Array>
+            <mxPoint x="219" y="820" as="sourcePoint" />
+            <mxPoint x="348" y="736" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-23" parent="1" style="html=1;whiteSpace=wrap;" value="FeedHTML" vertex="1">
+          <mxGeometry height="50" width="110" x="414" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-24" parent="1" style="html=1;whiteSpace=wrap;" value="FeedAtom" vertex="1">
+          <mxGeometry height="50" width="110" x="551" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-25" parent="1" style="html=1;whiteSpace=wrap;" value="FeedRSS" vertex="1">
+          <mxGeometry height="50" width="110" x="15" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-31" edge="1" parent="1" source="z_vnV1tRtqk6tc5xDKYc-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" x="-0.0029" as="geometry">
+            <Array as="points">
+              <mxPoint x="-62" y="743.6" />
+              <mxPoint x="248" y="743.6" />
+            </Array>
+            <mxPoint x="248.02" y="733.97" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-26" parent="1" style="html=1;whiteSpace=wrap;" value="FeedRDF" vertex="1">
+          <mxGeometry height="50" width="110" x="-117" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-27" parent="1" style="html=1;whiteSpace=wrap;" value="Feedtxt" vertex="1">
+          <mxGeometry height="50" width="110" x="703" y="781" as="geometry" />
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-32" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="71" y="779" as="sourcePoint" />
+            <mxPoint x="71" y="743.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-33" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="201.5" y="779" as="sourcePoint" />
+            <mxPoint x="201.5" y="743.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-34" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="331.5" y="779" as="sourcePoint" />
+            <mxPoint x="331.5" y="743.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-35" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="472" y="779" as="sourcePoint" />
+            <mxPoint x="472" y="743.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z_vnV1tRtqk6tc5xDKYc-36" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="605.5" y="779" as="sourcePoint" />
+            <mxPoint x="605.5" y="743.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
