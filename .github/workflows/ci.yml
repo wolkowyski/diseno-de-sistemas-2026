@@ -2,15 +2,23 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   diagramas:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: '3.15'
+      - name: Lint
+        run: pip install ruff==0.17.6 && ruff check .
+      - name: Tests del verificador
+        run: python -m unittest -v
       - name: Verificar los diagramas
         run: python verificar.py
