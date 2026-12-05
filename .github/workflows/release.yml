@@ -1,0 +1,67 @@
+name: PDF y release
+
+# Exporta todos los diagramas a PDF con draw.io desktop. En cada PR comprueba
+# que la exportacion funcione; con una etiqueta v* publica los PDF en un
+# borrador de release, con SHA256SUMS.
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DRAWIO_VERSION: "32.8.0"
+
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar draw.io desktop (paquete oficial, con verificacion de SHA256)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deb="drawio-amd64-${DRAWIO_VERSION}.deb"
+          gh release download "v${DRAWIO_VERSION}" --repo jgraph/drawio-desktop \
+            --pattern "$deb" --pattern Files-SHA256-Hashes.txt --dir /tmp/drawio
+          cd /tmp/drawio
+          grep " \*\?${deb}\$" Files-SHA256-Hashes.txt | sed 's/ \*/  /' | sha256sum -c -
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "./$deb" xvfb poppler-utils
+
+      - name: Exportar
+        run: sh exportar.sh salida
+
+      - name: Empaquetar
+        run: |
+          cd salida/pdf
+          zip -q ../diagramas-pdf.zip *.pdf
+          cd ..
+          sha256sum diagramas-pdf.zip > SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: diagramas-pdf
+          path: |
+            salida/diagramas-pdf.zip
+            salida/SHA256SUMS.txt
+
+  release:
+    needs: pdf
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: diagramas-pdf
+          path: paquete
+      - uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          files: paquete/*
