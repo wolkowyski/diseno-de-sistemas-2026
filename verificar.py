@@ -12,15 +12,22 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 
+def has_image(text: str) -> bool:
+    return 'data:image' in text or 'image=' in text or '<img' in text.lower()
+
+
 def check(path: Path) -> list[str]:
     problems = []
     text = path.read_text(encoding='utf8')
-    if 'data:image' in text or 'image=' in text or '<img' in text:
-        problems.append('tiene imágenes')
     try:
         root = ET.fromstring(text)
     except ET.ParseError as e:
         return [f'XML inválido: {e}']
+    # Labels with HTML are stored escaped inside the value attribute
+    # (value="&lt;img ..."), so the images are searched in the decoded values.
+    values = [v for element in root.iter() for v in element.attrib.values()]
+    if any(has_image(v) for v in [text, *values]):
+        problems.append('tiene imágenes')
     pages = root.findall('diagram')
     if not pages:
         problems.append('no tiene páginas')
@@ -33,6 +40,10 @@ def check(path: Path) -> list[str]:
 
 
 def main() -> int:
+    # Windows uses the ANSI code page when the output is redirected, which turns
+    # "pág." into "p?g."; force UTF-8 like a modern terminal.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding='utf8')
     files = sorted(ROOT.glob('*/*.drawio'))
     failed = 0
     for path in files:
